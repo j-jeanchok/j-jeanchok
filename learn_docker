@@ -13,6 +13,15 @@ docker run -dit \
   --shm-size=2g （用于增加共享内容，默认只有64m，用于yolo训练时）
   jjz_c_m2:v2
 
+docker run -dit \
+  --privileged \
+  --name display_eth \
+  --net=host \
+  -v /home/yankong/jjz:/jjz \
+  -v /dev:/dev \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  display_eth:2026_5_8
+
 # 当容器创建后，需要容器自启动的更新命令
 docker update --restart=always your_container_name_or_id
 
