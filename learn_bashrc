@@ -1,3 +1,26 @@
+# ssh设置公钥密钥配对
+# 首先在个人电脑中生成密钥对
+<!-- ssh-keygen：生成、管理SSH密钥的工具。
+    -t：指定密钥类型。
+    ed25519：使用Ed25519算法，安全、密钥短、认证速度快，适合目前的新建密钥。 -->
+ssh-keygen -t ed25519 -C "j@Windows-M"
+或：
+ssh-keygen -t ed25519 `
+  -C "jo@Windows-M" `
+  -f "$env:USERPROFILE\.ssh\id_ed25519_y"
+
+<!-- 这条命令会生成：
+C:\Users\你的用户名\.ssh\id_ed25519_y
+C:\Users\你的用户名\.ssh\id_ed25519_y.pub -->
+
+<!-- 其中：
+id_ed25519_y：私钥，只保存在Windows。
+id_ed25519_y.pub：公钥，复制到服务器。
+j@Windows-M：备注，用来说明这把密钥来自哪里。 -->
+
+# 然后把.pub的文件内容（公钥）复制到对应的服务器~/.ssh/authorized_keys(如没有可以新建)
+
+
 ## 当机械臂和工控机都连接交换机，而他们的网络频段不同，可以给工控机网卡添加多个ip，用于与机械臂通讯：
 #先查看你的网卡名：
 ip addr
