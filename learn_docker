@@ -22,6 +22,24 @@ docker run -dit \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
   display_eth:2026_5_8
 
+# 容器使用net==host(宿主机端口共享)
+# 需要修改容器内的ssh端口，默认是22，需要修改成别的端口，然后通过新的端口去访问
+# 先在宿主机确认端口是否占用 
+    sudo ss -lntp | grep ':2222'
+    <!-- 没有输出说明通常可以使用。 -->
+# 在容器内执行：
+nano /etc/ssh/sshd_config
+<!-- 找到： -->
+#Port 22
+<!-- 改成： -->
+Port 50001
+<!-- 保存后执行： -->
+mkdir -p /run/sshd
+sshd -t
+service ssh restart
+<!-- 检查端口： -->
+ss -lntp | grep 2222
+
 # 当容器创建后，需要容器自启动的更新命令
 docker update --restart=always your_container_name_or_id
 
