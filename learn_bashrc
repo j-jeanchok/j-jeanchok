@@ -18,7 +18,7 @@ id_ed25519_y：私钥，只保存在Windows。
 id_ed25519_y.pub：公钥，复制到服务器。
 j@Windows-M：备注，用来说明这把密钥来自哪里。 -->
 
-# 然后把.pub的文件内容（公钥）复制到对应的服务器~/.ssh/authorized_keys(如没有可以新建)
+# 然后把.pub的文件内容（公钥）复制到对应的服务器~/.ssh/authorized_keys(如没有可以新建nano /root/.ssh/authorized_keys)
 
 
 ## 当机械臂和工控机都连接交换机，而他们的网络频段不同，可以给工控机网卡添加多个ip，用于与机械臂通讯：
