@@ -31,6 +31,14 @@ ip addr show enp3s0
 #删除这个临时 IP：
 sudo ip addr del 192.168.1.100/24 dev enp3s0
 
+## 用于永久添加ip：系统由 NetworkManager 管理，因此直接用 nmcli 把 192.168.1.100/24 写入 enp3s0 当前连接即可，不需要修改 Netplan 文件。
+CONNECTION_NAME="$(nmcli -g GENERAL.CONNECTION device show enp3s0)"
+echo "$CONNECTION_NAME"
+sudo nmcli connection modify "$CONNECTION_NAME" \
+  +ipv4.addresses 192.168.1.100/24
+检查是否已经写入永久配置：
+nmcli -f connection.id,ipv4.method,ipv4.addresses \
+  connection show "$CONNECTION_NAME"
 
 
 ##用于修改自己上网端口，挂到vpn的端口实现科学上网
