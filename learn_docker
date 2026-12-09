@@ -47,7 +47,7 @@ docker update --restart=always your_container_name_or_id
 # 检查当前共享内存
   df -h /dev/shm
 # 临时增加共享内存（需要sudo权限）
-  sudo mount -o remount,size=8G /dev/shm
+  sudo mount -o remount,size=128G /dev/shm
 
 
 docker镜像源：
